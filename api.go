@@ -36,7 +36,9 @@ type CustomHTTPServer struct {
 
 
 func addSystemHandler(router *gin.Engine) {
-	// TODO
+	router.GET("/ping", func(ctx *gin.Context) {
+		ctx.JSON(http.StatusOK, "pong");
+	});
 }
 
 func addMetricsHandler(router *gin.Engine) {
@@ -83,7 +85,7 @@ func (chs *CustomHTTPServer) Run() error {
 	}
 
 	log.Printf("Listening and serving HTTP on %s\n", listener.Addr().String());
-	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+	if err := srv.Serve(listener); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("server error : %v", err)
 	}
 
