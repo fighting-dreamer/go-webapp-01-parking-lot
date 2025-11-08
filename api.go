@@ -67,7 +67,7 @@ func addRequestTimeout(timeout time.Duration) gin.HandlerFunc {
 
 // Handlers
 func pingHandler(ctx *gin.Context) {
-	time.Sleep(time.Second * 10)
+	// time.Sleep(time.Second * 10)
 	// First, check if the context has already been cancelled.
 	// This is a good practice to avoid starting work if the deadline has already passed.
 	// if ctx.Request.Context().Err() != nil {
@@ -109,20 +109,44 @@ func pingHandler(ctx *gin.Context) {
 }
 
 func addSystemHandler(router *gin.Engine) {
-	router.GET("/ping", pingHandler)
+	router.GET("/ping", addRequestTimeout(time.Second * 5), pingHandler)
 }
 
 func addMetricsHandler(router *gin.Engine) {
 	// TODO
 }
 
+func addUserAPIs(router *gin.RouterGroup) {
+	// todo
+	router.POST("/create", func(ctx *gin.Context) {
+		ctx.JSON(http.StatusOK, gin.H{"message": "user created successfully"})
+	})
+}
+
+func addLibraryAPIs(router *gin.RouterGroup) {
+	// todo
+}
+
+func addAdminAPIs(router *gin.RouterGroup) {
+	// todo
+}
+
 func addServicesHandler(router *gin.Engine) {
-	// TODO
+	// user apis
+	userGroup := router.Group("/user")
+	addUserAPIs(userGroup)
+
+	// library booknig
+	libraryGroup := router.Group("/library")
+	addLibraryAPIs(libraryGroup)
+	// admin APIS
+	libAdminGroup := router.Group("/admin")
+	addAdminAPIs(libAdminGroup)
 }
 
 func configureRouter(router *gin.Engine) {
-	// Add the timeout middleware to all routes
-	router.Use(addRequestTimeout(5 * time.Second))
+	// // Add the timeout middleware to all routes
+		// router.Use(addRequestTimeout(5 * time.Second))
 	addSystemHandler(router)
 	addMetricsHandler(router)
 	addServicesHandler(router)

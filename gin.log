@@ -5,4 +5,5 @@
  - using code:	gin.SetMode(gin.ReleaseMode)
 
 [GIN-debug] GET    /ping                     --> main.pingHandler (4 handlers)
-[GIN] 2025/11/08 - 14:51:06 | 504 | 10.005080451s |       127.0.0.1 | GET      "/ping"
+[GIN-debug] POST   /user/create              --> main.addUserAPIs.func1 (3 handlers)
+[GIN] 2025/11/08 - 15:59:23 | 504 |  5.001151015s |       127.0.0.1 | GET      "/ping"
