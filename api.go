@@ -74,6 +74,7 @@ func pingHandler(ctx *gin.Context) {
 	// 	fmt.Println("pingHandler: request already cancelled, not starting work.")
 	// 	return // The middleware will handle sending the timeout response.
 	// }
+	fmt.Println("pingHandler: work started.")
 
 	// // If not cancelled, start the long-running task that can be cancelled.
 	// select {
@@ -85,6 +86,26 @@ func pingHandler(ctx *gin.Context) {
 	// 	// This case is selected if the context is cancelled *during* the 6-second wait.
 	// 	fmt.Println("pingHandler: request cancelled, stopping work.")
 	// }
+	// Simulate a task with 10 steps, each taking 1 second.
+	for i := 1; i <= 10; i++ {
+		// Before starting a step, check if the context has been cancelled.
+		select {
+		case <-ctx.Request.Context().Done():
+			// The context's deadline was exceeded or it was cancelled.
+			// Log that we are stopping and return. The middleware will handle the response.
+			fmt.Printf("pingHandler: Step %d: request cancelled, stopping work.\n", i)
+			return
+		default:
+			// Context is still active, proceed with the next step.
+		}
+
+		fmt.Printf("pingHandler: Starting step %d...\n", i)
+		time.Sleep(1 * time.Second)
+		fmt.Printf("pingHandler: Finished step %d.\n", i)
+	}
+
+	fmt.Println("pingHandler: All steps completed successfully.")
+	ctx.JSON(http.StatusOK, gin.H{"message": "pong"})
 }
 
 func addSystemHandler(router *gin.Engine) {
