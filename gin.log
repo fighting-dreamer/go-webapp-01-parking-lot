@@ -1,0 +1,8 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /ping                     --> main.pingHandler (4 handlers)
+[GIN] 2025/11/08 - 14:51:06 | 504 | 10.005080451s |       127.0.0.1 | GET      "/ping"
